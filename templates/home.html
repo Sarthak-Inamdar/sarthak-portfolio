@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarthak Portfolio</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: #222;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 56px;
+            font-weight: 600;
+            margin-top: 60px;
+        }
+
+        .hero-subtitle {
+            text-align: center;
+            color: #555;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            padding: 80px 10%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .about img {
+            width: 300px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            line-height: 1.7;
+            color: #444;
+        }
+
+        /* SKILLS */
+        .skills {
+            padding: 60px 10%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .skills h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            font-weight: 500;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 42px;
+            }
+
+            .about {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about img {
+                width: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <h1>Sarthak Inamdar</h1>
+    <p class="hero-subtitle">Aspiring Data Scientist | Python Developer</p>
+
+    <!-- ABOUT -->
+    <section class="about">
+        <img src="{{ url_for('static', filename='profilepic.jpeg') }}" alt="Profile Picture">
+
+        <div class="about-text">
+            <h2>About Me</h2>
+            <p>
+                I am passionate about data, problem-solving, and building
+                efficient solutions using Python. I enjoy exploring data,
+                preprocessing datasets, and turning insights into impact.
+            </p>
+        </div>
+    </section>
+
+    <!-- SKILLS (DYNAMIC FROM FLASK) -->
+    <section class="skills">
+        <h2>Skills</h2>
+
+        <div class="skill-grid">
+            {% for skill in Skill %}
+                <div class="skill-card">
+                    {{ skill.skills }}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+</body>
+</html>
